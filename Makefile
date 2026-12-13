@@ -1,26 +1,16 @@
-.PHONY: setup api ui demo test lint benchmark clean
-
-setup:
-	uv sync --all-groups
-	cd ui && npm install
-
-api:
-	uv run uvicorn evalstudio.api:app --reload --port 8000
-
-ui:
-	cd ui && npm run dev
-
-demo:
-	uv run python scripts/demo.py
+.PHONY: test eval demo api clean
 
 test:
-	uv run pytest
+	python3 -m unittest discover -s tests -v
 
-lint:
-	uv run ruff check .
+eval:
+	python3 evals/run_evals.py
 
-benchmark:
-	uv run python scripts/demo.py
+demo:
+	python3 -m evalstudio.cli demo
+
+api:
+	python3 -m evalstudio.cli serve
 
 clean:
-	rm -rf .venv ui/node_modules ui/dist .pytest_cache .ruff_cache evalstudio.db
+	find . -type d -name __pycache__ -prune -exec rm -rf {} +
