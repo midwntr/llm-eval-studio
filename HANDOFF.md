@@ -1,6 +1,6 @@
 # Handoff
 
-## Status: P02 complete locally and verified; publication in progress
+## Status: P02 complete, verified and published
 
 Last updated: 2026-12-13
 
@@ -43,5 +43,5 @@ Measured (mock model/judge, SQLite, local HTTP): baseline p50/p95 27.8/152.0 ms,
 
 ## Next
 
-- Publish to https://github.com/midwntr/llm-eval-studio (public, owner approved).
+- Published public at https://github.com/midwntr/llm-eval-studio; CI run 49100889373 passed (python + ui).
 - Then P03 durable-job-engine (Go needs installing).
